@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VinoVerde Cellars — Porto, Portugal</title>
+<meta name="description" content="Portuguese wines from the Douro and Vinho Verde country. Build your own case of 6 or 12 bottles in Porto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Playfair+Display:ital,wght@1,400;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="nav">
+  <a class="brand" href="#top">VINO<em>verde</em><span>CELLARS</span></a>
+  <nav id="nav-links">
+    <a href="#builder">Case Builder</a><a href="#wines">Wines</a><a href="#story">Cellar</a><a href="#visit">Visit</a>
+  </nav>
+  <div class="nav-actions">
+    <button id="cart-btn" aria-label="Your wine case">Case <span id="cart-badge">0</span></button>
+    <button id="burger" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<div class="hero-pin" id="top">
+  <section class="hero" id="hero">
+    <img class="hero-img" id="hero-img" src="assets/hero.jpg" alt="Terraced Douro Valley vineyards above the river">
+    <div class="hero-shade" id="hero-shade"></div>
+    <div class="hero-text" id="hero-text">
+      <p class="eyebrow">Porto · Douro &amp; Vinho Verde · Est. 1998</p>
+      <h1>PORTUGAL,<br>BY THE <em>bottle.</em></h1>
+      <p class="hero-sub">Nine small-estate wines, one wooden case. Fill it your way — red, white, rosé — and we pack it in Porto.</p>
+      <div class="hero-btns">
+        <a href="#builder" class="btn accent">Build your case</a>
+        <a href="#wines" class="btn ghost">Browse wines</a>
+      </div>
+      <p class="age-note">18+ only. Please drink responsibly.</p>
+    </div>
+    <div class="hero-meta" id="hero-meta"><span>Ribeira, Porto</span><span>Mon–Sat 10:00–19:00</span><span>Cases of 6 &amp; 12</span></div>
+  </section>
+</div>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track">
+  <span>Douro reds</span><i>◆</i><span>Vinho Verde</span><i>◆</i><span>Atlantic rosé</span><i>◆</i><span>Full case = discount</span><i>◆</i><span>Packed in Porto</span><i>◆</i>
+  <span>Douro reds</span><i>◆</i><span>Vinho Verde</span><i>◆</i><span>Atlantic rosé</span><i>◆</i><span>Full case = discount</span><i>◆</i><span>Packed in Porto</span><i>◆</i>
+</div></div>
+
+<section class="builder" id="builder">
+  <div class="sec-head reveal">
+    <p class="eyebrow">Wine Case Builder</p>
+    <h2>FILL THE <em>case.</em></h2>
+    <p>Add bottles and watch the case fill. A full case of 6 saves 5%, a full case of 12 saves 10%. <span class="demo-tag">Demo prices in EUR</span></p>
+  </div>
+  <div class="builder-grid">
+    <div class="builder-left">
+      <div class="tabs" id="builder-tabs">
+        <button class="tab active" data-cat="all">All</button>
+        <button class="tab" data-cat="red">Red</button>
+        <button class="tab" data-cat="white">White</button>
+        <button class="tab" data-cat="rose">Rosé</button>
+      </div>
+      <div id="wine-list"></div>
+    </div>
+    <aside class="case-panel">
+      <div class="case-size" role="group" aria-label="Case size">
+        <button class="size-btn active" data-size="6">Case of 6 <small>−5% when full</small></button>
+        <button class="size-btn" data-size="12">Case of 12 <small>−10% when full</small></button>
+      </div>
+      <div class="case-box" id="case-box" aria-label="Your case, visually"></div>
+      <div class="case-info">
+        <div class="row"><span>Bottles</span><strong id="case-count">0 / 6</strong></div>
+        <div class="progress"><div id="progress-bar"></div></div>
+        <p id="case-hint">Your case is empty — add your first bottle.</p>
+        <div class="row"><span>Subtotal</span><span id="case-subtotal">€0.00</span></div>
+        <div class="row discount"><span>Case discount</span><span id="case-discount">−€0.00</span></div>
+        <div class="row total"><span>Total</span><strong id="case-total">€0.00</strong></div>
+        <button id="order-btn" class="btn accent full" disabled>Order this case on WhatsApp</button>
+        <p class="demo-note">Opens WhatsApp with your case filled in. Nothing is ordered until the cellar confirms. 18+ only.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="wines-sec" id="wines">
+  <div class="sec-head row reveal">
+    <div>
+      <p class="eyebrow">The Shelf</p>
+      <h2>NINE WINES, <em>three colours</em></h2>
+    </div>
+    <div class="rail-btns">
+      <button id="rail-prev" aria-label="Previous wines">←</button>
+      <button id="rail-next" aria-label="Next wines">→</button>
+    </div>
+  </div>
+  <div class="tabs" id="rail-tabs">
+    <button class="tab active" data-cat="all">All</button>
+    <button class="tab" data-cat="red">Red</button>
+    <button class="tab" data-cat="white">White</button>
+    <button class="tab" data-cat="rose">Rosé</button>
+  </div>
+  <div class="rail" id="rail"></div>
+  <p class="rail-hint">Drag or use the arrows · prices are demo EUR</p>
+</section>
+
+<section class="story" id="story">
+  <div class="story-img reveal"><img src="assets/cellar.jpg" alt="Oak barrels resting in the cellar" loading="lazy"></div>
+  <div class="story-text reveal">
+    <p class="eyebrow">The Cellar</p>
+    <h2>SCHIST, RIVER,<br><em>slow years.</em></h2>
+    <p>Our reds grow on the Douro's terraced schist, an hour upriver from Porto. Our whites come from the green, Atlantic-cooled Vinho Verde country to the north. Every bottle on the shelf is from a family estate we know by first name.</p>
+    <p>We taste every vintage before it earns a slot in the case — if it would not go on our own table, it does not go in yours.</p>
+    <div class="stats">
+      <div><strong>9</strong><span>wines on the shelf</span></div>
+      <div><strong>2</strong><span>wine regions</span></div>
+      <div><strong>27</strong><span>years in Porto</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery">
+  <figure class="reveal"><img src="assets/grapes.jpg" alt="Hands holding freshly picked grapes" loading="lazy"><figcaption>Harvest, by hand</figcaption></figure>
+  <figure class="reveal"><img src="assets/tasting.jpg" alt="Sommelier tasting a red wine" loading="lazy"><figcaption>Every vintage tasted</figcaption></figure>
+  <figure class="reveal"><img src="assets/porto.jpg" alt="Rabelo boats on the Douro at Porto" loading="lazy"><figcaption>Ribeira, Porto</figcaption></figure>
+</section>
+
+<section class="visit" id="visit">
+  <img class="visit-bg" src="assets/porto.jpg" alt="" loading="lazy">
+  <div class="visit-shade"></div>
+  <div class="visit-card reveal">
+    <p class="eyebrow">Visit &amp; Taste</p>
+    <h2>TASTE IN <em>Porto</em></h2>
+    <p id="visit-summary">Cellar tastings, Mon–Sat. 18+ only.</p>
+    <form id="visit-form">
+      <label>Name<input required id="v-name" placeholder="Your name"></label>
+      <div class="form-row">
+        <label>Date<input required type="date" id="v-date"></label>
+        <label>Time<select id="v-time"><option>11:00</option><option>14:00</option><option>16:00</option><option>18:00</option></select></label>
+        <label>Guests<select id="v-guests"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+      </div>
+      <button class="btn accent full" type="submit">Send tasting request on WhatsApp</button>
+      <p class="demo-note">This opens WhatsApp with your details filled in — nothing is booked until the cellar confirms.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="brand big">VINO<em>verde</em></div>
+  <p>Ribeira, Porto, Portugal · Mon–Sat 10:00–19:00 · Demo prices in EUR · 18+ only, please drink responsibly</p>
+  <p><a href="https://wa.me/923012481127">WhatsApp 0301-2481127</a> · <a href="mailto:aibcsuleman2105@gmail.com">aibcsuleman2105@gmail.com</a></p>
+</footer>
+
+<div id="drawer-shade"></div>
+<aside id="drawer" aria-label="Your wine case">
+  <div class="drawer-head"><h3>Your <em>case</em></h3><button id="drawer-close" aria-label="Close">✕</button></div>
+  <ul id="drawer-list"></ul>
+  <p id="drawer-empty">Your case is empty. Add a bottle to begin.</p>
+  <div class="drawer-foot">
+    <div class="row"><span>Subtotal</span><span id="drawer-subtotal">€0.00</span></div>
+    <div class="row discount"><span>Case discount</span><span id="drawer-discount">−€0.00</span></div>
+    <div class="row total"><span>Total</span><strong id="drawer-total">€0.00</strong></div>
+    <p id="drawer-hint" class="demo-note"></p>
+    <button id="drawer-order" class="btn accent full" disabled>Order this case on WhatsApp</button>
+  </div>
+</aside>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
